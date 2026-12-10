@@ -1,7 +1,10 @@
 <!DOCTYPE html>
+<html lang="es">
 <head>
-<title></title>
-<style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de usuarios</title>
+    <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #f4f6f8;
@@ -82,9 +85,54 @@
             border: 1px solid #f5c6cb;
         }
     </style>
-
 </head>
 <body>
-<input type="button">Aceptar</input>
+    <div class="container">
+        <h2>Registro de Visitantes</h2>
+
+        <!-- Bloque Jinja2 para la despliegue dinámico de notificaciones -->
+        {% if mensaje %}
+            <div class="alert {% if error %}alert-error{% else %}alert-success{% endif %}">
+                {{ mensaje }}
+            </div>
+        {% endif %}
+
+        <!-- Formulario con método POST hacia la ruta /guardar -->
+        <form action="/guardar" method="POST">
+            
+            <!-- Campo 1: nickname (Texto) -->
+            <div class="form-group">
+                <label for="nickname">Nombre de Usuario:</label>
+                <input type="text" id="nickname" name="nombre_completo" required placeholder="Ej. Liz93-02">
+            </div>
+
+            <!-- Campo 2: nombre_usuario (text) -->
+            <div class="form-group">
+                <label for="nombre_usuario">Nombre(s):</label>
+                <input type="text" id="nombre_usuario" name="correo_electronico" required placeholder="Ej. Gloria Elizabeth">
+            </div>
+
+            <!-- Campo 3: apellido_usuario (text) -->
+            <div class="form-group">
+                <label for="apellido_usuario">Apellido(s):</label>
+                <input type="text" id="apellido_usuario" name="edad" min="10" max="99" required placeholder="Ej. Vega Campos">
+            </div>
+
+            <!-- Campo 4: contrasena_usuario (txt) -->
+            <div class="form-group">
+                <label for="contrasena_usuario">Contraseña:</label>
+                <input type="password" name="xxxxxx" id="contrasena_usuario" required placeholder="Debe tener al menos 8 caracteres entre letras y números">
+            </div>
+
+            <!-- Campo 5: confirm_contrasena_usuario (txt) -->
+            <div class="form-group checkbox-group">
+                <label for="confirm_contrasena_usuario">Confirmar contraseña:</label>
+                <input type="password" id="confirm_contrasena_usuario" name="acepta_reglamento" required placeholder="confirma tu contraseña">
+            </div>
+
+            <button type="submit">Registrar en base de datos</button>
+        </form>
+    </div>
 </body>
 </html>
+
